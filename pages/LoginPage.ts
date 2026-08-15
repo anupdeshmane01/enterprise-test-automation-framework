@@ -3,24 +3,38 @@ import { BasePage } from '../framework/core/basePage';
 import { SmartLocator } from '../framework/core/SmartLocator';
 
 export class LoginPage extends BasePage {
-  private readonly smartLocator: SmartLocator;
+    private readonly smartLocator: SmartLocator;
 
-  constructor(page: Page) {
-    super(page);
-    this.smartLocator = new SmartLocator(page);
-  }
+    constructor(page: Page) {
+        super(page);
+        this.smartLocator = new SmartLocator(page);
+    }
 
-  async navigate(): Promise<void> {
-    await this.navigateTo('https://www.saucedemo.com/');
-  }
+    async navigate(): Promise<void> {
+        await this.navigateTo('https://www.saucedemo.com/');
+    }
 
-  async login(username: string, password: string): Promise<void> {
-    const usernameInput = this.smartLocator.getByTestId('username');
-    const passwordInput = this.smartLocator.getByTestId('password');
-    const loginButton = this.smartLocator.getByRole('button', 'Login');
+    async login(username: string, password: string): Promise<void> {
+        const usernameInput =
+            await this.smartLocator.resolveInput(
+                'Username',
+                'username'
+            );
 
-    await this.fill(usernameInput, username);
-    await this.fill(passwordInput, password);
-    await this.click(loginButton);
-  }
+        const passwordInput =
+            await this.smartLocator.resolveInput(
+                'Password',
+                'password'
+            );
+
+        const loginButton =
+            this.smartLocator.getByTestId('login-button');
+
+        await this.fill(usernameInput, username);
+        await this.fill(passwordInput, password);
+        await this.click(loginButton);
+    }
+    async verifyLoginSuccessful(): Promise<void> {
+        await this.page.waitForURL(/inventory/);
+    }
 }

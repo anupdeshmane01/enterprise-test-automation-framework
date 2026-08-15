@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 
 test.describe('Login', () => {
+    
   test('should login successfully with valid credentials', async ({ page }) => {
     const loginPage = new LoginPage(page);
 
@@ -13,5 +14,6 @@ test.describe('Login', () => {
     );
 
     await expect(page).toHaveURL(/inventory/);
+    
   });
 });

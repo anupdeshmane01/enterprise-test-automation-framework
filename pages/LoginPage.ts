@@ -1,6 +1,7 @@
 import { Page } from '@playwright/test';
 import { BasePage } from '../framework/core/basePage';
 import { SmartLocator } from '../framework/core/SmartLocator';
+import {environment} from '../config/environment';
 
 export class LoginPage extends BasePage {
     private readonly smartLocator: SmartLocator;
@@ -11,7 +12,7 @@ export class LoginPage extends BasePage {
     }
 
     async navigate(): Promise<void> {
-        await this.navigateTo('https://www.saucedemo.com/');
+        await this.navigateTo(environment.baseUrl);
     }
 
     async login(username: string, password: string): Promise<void> {

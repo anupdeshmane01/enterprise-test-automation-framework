@@ -1,19 +1,19 @@
-import { test, expect } from '@playwright/test';
+import { test } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
+import { UserFactory } from '../test-data/UserFactory';
 
 test.describe('Login', () => {
-    
   test('should login successfully with valid credentials', async ({ page }) => {
     const loginPage = new LoginPage(page);
+    const user = UserFactory.standardUser();
 
     await loginPage.navigate();
 
     await loginPage.login(
-      'standard_user',
-      'secret_sauce'
+      user.username,
+      user.password
     );
 
-    await expect(page).toHaveURL(/inventory/);
-    
+    await loginPage.verifyLoginSuccessful();
   });
 });
